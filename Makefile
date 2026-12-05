@@ -4,6 +4,8 @@
 #   make or2-wave    open its waveform in GTKWave
 #   make or2-pic     draw its circuit as or2.png (needs Graphviz)
 #   make             test every gate listed in DONE
+#   make waves       open GTKWave for every gate in DONE (one window each)
+#   make pics        draw every gate in DONE as <gate>.png
 #   make clean       delete generated files
 #
 # To add a gate: write its .v file, then fill in its USES line below,
@@ -53,7 +55,11 @@ $(addsuffix -pic,$(GATES)): %-pic:
 	yowasp-yosys -q -p "read_verilog $(call files,$*); hierarchy -top $*; proc; show -format dot -prefix $* $*"
 	dot -Tpng $*.dot -o $*.png
 
+waves: $(addsuffix -wave,$(DONE))
+
+pics: $(addsuffix -pic,$(DONE))
+
 clean:
 	rm -f *.vvp *.vcd *.dot *.png
 
-.PHONY: all clean $(GATES) $(addsuffix -wave,$(GATES)) $(addsuffix -pic,$(GATES))
+.PHONY: all waves pics clean $(GATES) $(addsuffix -wave,$(GATES)) $(addsuffix -pic,$(GATES))
