@@ -42,9 +42,9 @@ files = $(1).v $(addsuffix .v,$(USES_$(1)))
 all: $(DONE)
 
 $(GATES): %:
-	iverilog -s tb_gate -o $@.vvp -DGATE=$@ -DTRUTH="4'b$(TRUTH_$@)" \
-	    -DVCD='"$@.vcd"' $(FLAGS_$@) tb_gate.v $(call files,$@)
-	vvp -n $@.vvp
+	iverilog -s tb_gate -o $@.vvp -DGATE=$@ -DTRUTH=$(TRUTH_$@) $(FLAGS_$@) \
+	    tb_gate.v $(call files,$@)
+	vvp -n $@.vvp +vcd=$@.vcd
 
 $(addsuffix -wave,$(GATES)): %-wave: %
 	gtkwave $*.vcd gate.gtkw &

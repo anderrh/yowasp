@@ -1,0 +1,5 @@
+{
+    "verilog.linting.linter": "iverilog",
+    "verilog.linting.iverilog.arguments": "-y . -DGATE=or2 -DTRUTH=0111",
+    "verilog.linting.iverilog.runAtFileLocation": true
+}
